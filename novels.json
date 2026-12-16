@@ -1,0 +1,94 @@
+[
+  {
+    "id": "novel-accomplishments-of-the-duke-s-daughter",
+    "slug": "accomplishments-of-the-duke-s-daughter",
+    "repoId": "novel-001",
+    "rawType": "official",
+    "title": "Accomplishments of the Duke's Daughter",
+    "author": "Unknown Author",
+    "description": "Synopsis not added yet.",
+    "type": "novel",
+    "status": "Ongoing",
+    "genres": [],
+    "rating": "",
+    "cover": "https://darks31d.github.io/novel-001/accomplishments-of-the-duke-s-daughter/cover.avif",
+    "repoUrl": "https://darks31d.github.io/novel-001/accomplishments-of-the-duke-s-daughter/",
+    "infoUrl": "https://darks31d.github.io/novel-001/accomplishments-of-the-duke-s-daughter/info.json",
+    "volumeCount": 8,
+    "chapterCount": 8,
+    "latestChapters": [
+      "Volume 6",
+      "Volume 7",
+      "Volume 8"
+    ]
+  },
+  {
+    "id": "novel-return-of-the-mount-hua-sect",
+    "slug": "return-of-the-mount-hua-sect",
+    "repoId": "novel-001",
+    "rawType": "fantranslation",
+    "title": "Return of the Mount Hua Sect",
+    "author": "Unknown Author",
+    "description": "Synopsis not added yet.",
+    "type": "novel",
+    "status": "Ongoing",
+    "genres": [],
+    "rating": "",
+    "cover": "https://darks31d.github.io/novel-001/return-of-the-mount-hua-sect/cover.avif",
+    "repoUrl": "https://darks31d.github.io/novel-001/return-of-the-mount-hua-sect/",
+    "infoUrl": "https://darks31d.github.io/novel-001/return-of-the-mount-hua-sect/info.json",
+    "volumeCount": 1,
+    "chapterCount": 653,
+    "latestChapters": [
+      "Chapter 649 The More You Win, The More Enemies You Have (4)",
+      "Chapter 650 The More You Win, The More Enemies You Have (5)",
+      "Chapter 651 The More You Win, The More Enemies You Have (6)"
+    ]
+  },
+  {
+    "id": "novel-that-time-i-got-reincarnated-as-a-slime",
+    "slug": "that-time-i-got-reincarnated-as-a-slime",
+    "repoId": "novel-001",
+    "rawType": "official",
+    "title": "That Time I Got Reincarnated as a Slime",
+    "author": "Unknown Author",
+    "description": "Synopsis not added yet.",
+    "type": "novel",
+    "status": "Ongoing",
+    "genres": [],
+    "rating": "",
+    "cover": "https://darks31d.github.io/novel-001/that-time-i-got-reincarnated-as-a-slime/cover.avif",
+    "repoUrl": "https://darks31d.github.io/novel-001/that-time-i-got-reincarnated-as-a-slime/",
+    "infoUrl": "https://darks31d.github.io/novel-001/that-time-i-got-reincarnated-as-a-slime/info.json",
+    "volumeCount": 18,
+    "chapterCount": 18,
+    "latestChapters": [
+      "Volume 16",
+      "Volume 17",
+      "Volume 18"
+    ]
+  },
+  {
+    "id": "novel-trash-of-the-count-s-family",
+    "slug": "trash-of-the-count-s-family",
+    "repoId": "novel-002",
+    "rawType": "fantranslation",
+    "title": "Trash of the Count’s Family",
+    "author": "Unknown Author",
+    "description": "Synopsis not added yet.",
+    "type": "novel",
+    "status": "Ongoing",
+    "genres": [],
+    "rating": "",
+    "cover": "https://darks31d.github.io/novel-002/trash-of-the-count-s-family/cover.avif",
+    "repoUrl": "https://darks31d.github.io/novel-002/trash-of-the-count-s-family/",
+    "infoUrl": "https://darks31d.github.io/novel-002/trash-of-the-count-s-family/info.json",
+    "volumeCount": 1,
+    "chapterCount": 800,
+    "latestChapters": [
+      "— Side Story 7-1: The Days of Rest for the One who Dreams of Being a Slacker (1)",
+      "— Side Story 7-2: The Days of Rest for the One who Dreams of Being a Slacker (2)",
+      "— Side Story 7-3: The Days of Rest for the One who Dreams of Being a Slacker (3)"
+    ]
+  }
+]

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <title>Light Novel Library | Catalog</title>
+  <link id="siteFavicon" rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --fg: #0a0a0a;
+      --card: #ffffff;
+      --muted: #f2f2f3;
+      --muted-fg: #66666d;
+      --border: #e4e4e7;
+      --accent: #d94e5a;
+      --nav-height: 4.5rem;
+      --container-max: 1200px;
+      --container-px: clamp(1rem, 4vw, 2.5rem);
+      --radius-md: 0.625rem;
+      --radius-lg: 0.75rem;
+      --shadow-card: 0 10px 18px -6px rgba(0, 0, 0, 0.14), 0 4px 8px -4px rgba(0, 0, 0, 0.08);
+      --shadow-popup: 0 22px 34px -10px rgba(0, 0, 0, 0.35);
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html.dark {
+      --bg: #0f0f0f;
+      --fg: #ededed;
+      --card: #181818;
+      --muted: #222225;
+      --muted-fg: #94949c;
+      --border: #2a2a2e;
+      --shadow-card: 0 12px 24px -8px rgba(0, 0, 0, 0.65);
+      --shadow-popup: 0 24px 42px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      color: var(--fg);
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Sticky Glass Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      min-height: var(--nav-height);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px) saturate(1.6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.6);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--container-max);
+      height: var(--nav-height);
+      margin: 0 auto;
+      padding: 0 var(--container-px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted-fg);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--fg);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 2.5rem;
+      width: 100%;
+      max-width: 340px;
+      padding: 0 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-fg);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-box:focus-within {
+      border-color: color-mix(in srgb, var(--fg) 40%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 8%, transparent);
+      color: var(--fg);
+    }
+
+    .search-box input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.875rem;
+      color: var(--fg);
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted-fg);
+    }
+
+    .icon-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: color-mix(in srgb, var(--muted) 70%, var(--fg) 10%);
+      transform: translateY(-1px);
+    }
+
+    /* Main Catalog Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 1.75rem var(--container-px) 4rem;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .catalog-heading h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .catalog-heading p {
+      font-size: 0.875rem;
+      color: var(--muted-fg);
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-pill {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-fg);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      color: var(--fg);
+      border-color: color-mix(in srgb, var(--fg) 35%, transparent);
+    }
+
+    .filter-pill.active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .sort-select {
+      height: 2.1rem;
+      padding: 0 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    /* Responsive 2/3 Novel Grid */
+    .novel-grid {
+      display: grid;
+      gap: clamp(0.85rem, 2vw, 1.5rem);
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 540px) {
+      .novel-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 820px) {
+      .novel-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .novel-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .novel-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 0;
+      isolation: isolate;
+    }
+
+    .novel-card:hover {
+      z-index: 40;
+    }
+
+    .card-cover-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .card-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .novel-card:hover .card-cover-wrap img {
+      transform: scale(1.04);
+    }
+
+    .type-badge {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(15, 15, 15, 0.78);
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+    }
+
+    .type-badge.fan {
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      color: #fda4af;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-title a::after {
+      content: "";
+      position: inset(0);
+      inset: 0;
+      position: absolute;
+      z-index: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--muted-fg);
+    }
+
+    .card-author {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Desktop Hover Popup */
+    .card-popup {
+      display: none;
+    }
+
+    @media (hover: hover) and (min-width: 820px) {
+      .novel-card:hover .card-cover-wrap {
+        transform: scale(0.92);
+      }
+
+      .novel-card:hover .card-popup {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        position: absolute;
+        top: 0;
+        left: calc(100% - 14px);
+        width: 310px;
+        min-height: 100%;
+        padding: 1rem 1rem 1rem 1.35rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--card) 94%, transparent);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow-popup);
+        z-index: 50;
+        pointer-events: none;
+      }
+
+      .novel-card.popup-left:hover .card-popup {
+        left: auto;
+        right: calc(100% - 14px);
+        padding: 1rem 1.35rem 1rem 1rem;
+      }
+    }
+
+    .popup-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .popup-sub {
+      font-size: 0.78rem;
+      color: var(--muted-fg);
+    }
+
+    .popup-desc {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: color-mix(in srgb, var(--fg) 85%, transparent);
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .popup-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: auto;
+    }
+
+    .mini-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: var(--muted);
+      color: var(--muted-fg);
+      border: 1px solid var(--border);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: var(--muted-fg);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem var(--container-px);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted-fg);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .brand-label {
+        display: none;
+      }
+      .search-box {
+        max-width: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <div class="nav-left">
+        <a href="./index.html" class="brand-link" aria-label="Home">
+          <!-- REPLACE_WITH_YOUR_LOGO_PNG: set src="./assets/logo.png" or paste your PNG data URI -->
+          <img
+            id="siteLogo"
+            class="brand-logo"
+            src="./assets/logo.png"
+            alt="Light Novel Library Logo"
+          />
+          <span class="brand-label">Novels</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="./index.html" class="active">Catalog</a></li>
+          <li><a href="#catalogToolbar" onclick="setTypeFilter('official')">Official Volumes</a></li>
+          <li><a href="#catalogToolbar" onclick="setTypeFilter('fantranslation')">Fan Translations</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-right">
+        <label class="search-box" for="searchInput">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search title, author, genre..." autocomplete="off" />
+        </label>
+
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="catalogToolbar" class="catalog-toolbar">
+      <div class="catalog-heading">
+        <h1>Light Novel Catalog</h1>
+        <p id="catalogCount">Loading series...</p>
+      </div>
+
+      <div class="filter-controls">
+        <button type="button" class="filter-pill active" data-filter="all" onclick="setTypeFilter('all')">All</button>
+        <button type="button" class="filter-pill" data-filter="official" onclick="setTypeFilter('official')">Official (Volumes)</button>
+        <button type="button" class="filter-pill" data-filter="fantranslation" onclick="setTypeFilter('fantranslation')">Fan TL (Chapters)</button>
+        <select id="sortSelect" class="sort-select" aria-label="Sort series" onchange="renderCatalog()">
+          <option value="title-asc">Title (A–Z)</option>
+          <option value="title-desc">Title (Z–A)</option>
+          <option value="type">Type (Official / Fan TL)</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="novelGrid" class="novel-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    Static Light Novel Archive • Built for GitHub Pages
+  </footer>
+
+  <script>
+    const FALLBACK_SERIES = [
+    {
+        "id": "novel-accomplishments-of-the-duke-s-daughter",
+        "slug": "accomplishments-of-the-duke-s-daughter",
+        "repo": "novel-001",
+        "title": "Accomplishments of the Duke's Daughter",
+        "author": "Unknown Author",
+        "type": "official",
+        "status": "Ongoing",
+        "countLabel": "8 Vol",
+        "cover": "https://darks31d.github.io/novel-001/accomplishments-of-the-duke-s-daughter/cover.avif",
+        "description": "Synopsis not added yet.",
+        "genres": [],
+        "url": "https://darks31d.github.io/novel-001/accomplishments-of-the-duke-s-daughter/index.html"
+    },
+    {
+        "id": "novel-return-of-the-mount-hua-sect",
+        "slug": "return-of-the-mount-hua-sect",
+        "repo": "novel-001",
+        "title": "Return of the Mount Hua Sect",
+        "author": "Unknown Author",
+        "type": "fantranslation",
+        "status": "Ongoing",
+        "countLabel": "653 Ch",
+        "cover": "https://darks31d.github.io/novel-001/return-of-the-mount-hua-sect/cover.avif",
+        "description": "Synopsis not added yet.",
+        "genres": [],
+        "url": "https://darks31d.github.io/novel-001/return-of-the-mount-hua-sect/index.html"
+    },
+    {
+        "id": "novel-that-time-i-got-reincarnated-as-a-slime",
+        "slug": "that-time-i-got-reincarnated-as-a-slime",
+        "repo": "novel-001",
+        "title": "That Time I Got Reincarnated as a Slime",
+        "author": "Unknown Author",
+        "type": "official",
+        "status": "Ongoing",
+        "countLabel": "18 Vol",
+        "cover": "https://darks31d.github.io/novel-001/that-time-i-got-reincarnated-as-a-slime/cover.avif",
+        "description": "Synopsis not added yet.",
+        "genres": [],
+        "url": "https://darks31d.github.io/novel-001/that-time-i-got-reincarnated-as-a-slime/index.html"
+    },
+    {
+        "id": "novel-trash-of-the-count-s-family",
+        "slug": "trash-of-the-count-s-family",
+        "repo": "novel-002",
+        "title": "Trash of the Count’s Family",
+        "author": "Unknown Author",
+        "type": "fantranslation",
+        "status": "Ongoing",
+        "countLabel": "800 Ch",
+        "cover": "https://darks31d.github.io/novel-002/trash-of-the-count-s-family/cover.avif",
+        "description": "Synopsis not added yet.",
+        "genres": [],
+        "url": "https://darks31d.github.io/novel-002/trash-of-the-count-s-family/index.html"
+    }
+];
+
+    let allSeries = [];
+    let currentFilter = "all";
+
+    // Theme persistence
+    const savedTheme = localStorage.getItem("ln_theme");
+    if (savedTheme === "light") {
+      document.documentElement.classList.remove("dark");
+    } else {
+      document.documentElement.classList.add("dark");
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("ln_theme", isDark ? "dark" : "light");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+
+    function setTypeFilter(type) {
+      currentFilter = type;
+      document.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === type);
+      });
+      renderCatalog();
+    }
+
+    function makePlaceholderCover(title) {
+      const safe = String(title || "Novel").slice(0, 22).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'><rect width='400' height='600' fill='%231c1c20'/><rect x='24' y='24' width='352' height='552' rx='12' fill='none' stroke='%2334343a' stroke-width='2'/><text x='200' y='290' font-family='sans-serif' font-size='22' font-weight='700' fill='%23ededed' text-anchor='middle'>${safe}</text><text x='200' y='324' font-family='sans-serif' font-size='13' fill='%2394949c' text-anchor='middle'>LIGHT NOVEL</text></svg>`;
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
+
+    async function loadJsonSafe(url, fallback) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return fallback;
+        return await res.json();
+      } catch {
+        return fallback;
+      }
+    }
+
+    function mergeLibraryAndMetadata(libData, metaData) {
+      const rawList = Array.isArray(libData) ? libData : (libData?.series || []);
+      if (!rawList.length) return FALLBACK_SERIES;
+
+      return rawList.map((item) => {
+        const id = item.id || item.slug;
+        const override = (metaData && metaData[id]) || {};
+        const slug = item.slug || id;
+        const type = override.type || item.type || "official";
+        return {
+          id,
+          slug,
+          title: override.title || item.title || slug,
+          author: override.author || item.author || "Unknown Author",
+          type,
+          status: override.status || item.status || "Ongoing",
+          countLabel: override.countLabel || item.countLabel || (type === "fantranslation" ? "Chapters" : "Volumes"),
+          cover: override.cover || item.cover || "",
+          description: override.description || item.description || "No synopsis available yet.",
+          genres: override.genres || item.genres || [],
+          url: item.url || `./series/${slug}/index.html`
+        };
+      });
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("novelGrid");
+
+      let list = allSeries.filter((s) => {
+        const matchesType = currentFilter === "all" || s.type === currentFilter;
+        if (!matchesType) return false;
+        if (!q) return true;
+        const haystack = [s.title, s.author, ...(s.genres || [])].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (sortBy === "title-asc") {
+        list.sort((a, b) => a.title.localeCompare(b.title));
+      } else if (sortBy === "title-desc") {
+        list.sort((a, b) => b.title.localeCompare(a.title));
+      } else if (sortBy === "type") {
+        list.sort((a, b) => a.type.localeCompare(b.type) || a.title.localeCompare(b.title));
+      }
+
+      document.getElementById("catalogCount").textContent =
+        `${list.length} ${list.length === 1 ? "series" : "series"} shown`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">No light novels match your filter or search.</div>`;
+        return;
+      }
+
+      const cols = window.innerWidth >= 1060 ? 5 : window.innerWidth >= 820 ? 4 : 3;
+
+      grid.innerHTML = list.map((s, idx) => {
+        const isRightEdge = ((idx + 1) % cols === 0);
+        const coverSrc = s.cover ? (s.cover.startsWith("./") ? s.cover : `./${s.cover}`) : makePlaceholderCover(s.title);
+        const badgeText = s.type === "fantranslation" ? "Fan TL" : "Official";
+        const badgeClass = s.type === "fantranslation" ? "type-badge fan" : "type-badge";
+        const tagsHtml = (s.genres || []).slice(0, 4).map((g) => `<span class="mini-tag">${escapeHtml(g)}</span>`).join("");
+
+        return `
+          <article class="novel-card ${isRightEdge ? "popup-left" : ""}">
+            <div class="card-cover-wrap">
+              <span class="${badgeClass}">${badgeText}</span>
+              <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(s.title)} Cover" loading="lazy" onerror="this.src='${makePlaceholderCover(s.title)}'" />
+            </div>
+            <h2 class="card-title">
+              <a href="${escapeHtml(s.url)}">${escapeHtml(s.title)}</a>
+            </h2>
+            <div class="card-meta">
+              <span class="card-author">${escapeHtml(s.author)}</span>
+              <span>${escapeHtml(s.countLabel)}</span>
+            </div>
+            <aside class="card-popup" aria-hidden="true">
+              <div class="popup-title">${escapeHtml(s.title)}</div>
+              <div class="popup-sub">${escapeHtml(s.author)} • ${escapeHtml(s.status)}</div>
+              <p class="popup-desc">${escapeHtml(s.description)}</p>
+              <div class="popup-tags">${tagsHtml}</div>
+            </aside>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    (async function init() {
+      const [libData, metaData] = await Promise.all([
+        loadJsonSafe("./library.json", null),
+        loadJsonSafe("./metadata.json", {})
+      ]);
+      allSeries = mergeLibraryAndMetadata(libData, metaData);
+      renderCatalog();
+      window.addEventListener("resize", renderCatalog);
+    })();
+  </script>
+</body>
+</html>
